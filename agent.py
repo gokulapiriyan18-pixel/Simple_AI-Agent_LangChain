@@ -43,10 +43,10 @@ tools = [add, multiply, divide, square_root]
 agent = create_agent(model = model, tools = tools)                          # Step 3 : Create the agent
 def run_agent(question:str):                                                # Step 4 : Run the agent
     """Run the agent and print the execution trace"""
-    print(f"User : {question}")
+    print(f"\U0001F642 User : {question}")
     print("-"*100)
     result = agent.invoke({"messages":[("system",system_prompt),("user",question)]})
-    print("Clean Agent Execution Trace")                                                    # Trace
+    print("\U0001F50E Clean Agent Execution Trace")                                                    # Trace
     print("-"*100)
     step = 1
     for msg in result["messages"]:
