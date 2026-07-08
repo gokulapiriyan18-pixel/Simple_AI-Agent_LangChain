@@ -5,7 +5,7 @@ from langchain.chat_models import init_chat_model
 from langchain_core.tools import tool
 from langchain.agents import create_agent
 import math
-model = init_chat_model("groq:openai/gpt-oss-120b",temperature = 0)                         # Step 1 : Initialize the model
+model = init_chat_model("groq:openai/gpt-oss-120b",temperature = 0)    # Step 1 : Initialize the model
 system_prompt = """
 You are a helpful Math AI agent.
 
@@ -19,7 +19,7 @@ For multi-step problems:
 - Base your final answer only on the latest tool results.
 """
 
-@tool                                                                           # Step 2 : Define your tools               
+@tool                                                                   # Step 2 : Define your tools               
 def add(a:float, b:float)->float:
     """Add two numbers together. Use for addition operations"""
     return a+b
@@ -40,8 +40,8 @@ def square_root(number:float)->float:
         return "Error : Cannot take square root of a negative number"
     return math.sqrt(number)
 tools = [add, multiply, divide, square_root]
-agent = create_agent(model = model, tools = tools)                          # Step 3 : Create the agent
-def run_agent(question:str):                                                # Step 4 : Run the agent
+agent = create_agent(model = model, tools = tools)                       # Step 3 : Create the agent
+def run_agent(question:str):                                             # Step 4 : Run the agent
     """Run the agent and print the execution trace"""
     print(f"\U0001F642 User : {question}")
     print("-"*100)
@@ -52,24 +52,24 @@ def run_agent(question:str):                                                # St
     for msg in result["messages"]:
         if msg.type == "system":
             continue
-        elif msg.type == "human":                                             # Human message = original user question
+        elif msg.type == "human":                            # Human message = original user question
             print(f"{step}. User Asked : ")
             print(f"{msg.content}")
             step+=1
-        elif msg.type == "ai" and getattr(msg,"tool_calls",None):           # AI message with tool_calls = agent decided to use tool
-            for tool_call in msg.tool_calls:
+        elif msg.type == "ai" and getattr(msg,"tool_calls",None):   
+            for tool_call in msg.tool_calls:   # AI message with tool_calls = agent decided to use tool
                 tool_name = tool_call["name"]
                 tool_args = tool_call["args"]
-                print(f"{step}. Agent decision : ")
+                print(f"{step}. Agent decision \U0001F916 : ")
                 print(f"I need to use the tool : {tool_name}")
                 print(f"Tool input : {tool_args}")
                 step+=1
-        elif msg.type == "tool":                                             # Tool message = result returned by tool
-            print(f"{step}. Tool observation : ")
+        elif msg.type == "tool":                           # Tool message = result returned by tool
+            print(f"{step}. Tool observation \U0001F6E0\uFE0F : ")
             print(f"Tool returned {msg.content}")
             step+=1
-        elif msg.type == "ai" and msg.content:                               # Final answer by AI
-            print(f"{step}. Final answer : ")
+        elif msg.type == "ai" and msg.content:             # Final answer by AI
+            print(f"{step}. Final answer \u2705 : ")
             print(f"{msg.content}")
             step+=1
     print("="*100)
